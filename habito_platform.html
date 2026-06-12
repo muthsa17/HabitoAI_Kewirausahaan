@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitoAI — Platform Kebiasaan Cerdas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #1D9E75;
+    --brand-light: #E1F5EE;
+    --brand-dark: #0F6E56;
+    --brand-mid: #5DCAA5;
+    --accent: #7F77DD;
+    --accent-light: #EEEDFE;
+    --surface: #FFFFFF;
+    --surface-2: #F7F7F5;
+    --surface-3: #F0EEE9;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.15);
+    --text: #1A1A18;
+    --text-2: #5A5A56;
+    --text-3: #9A9A94;
+    --sidebar-w: 240px;
+    --header-h: 60px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  [data-theme="dark"] {
+    --brand: #5DCAA5;
+    --brand-light: #04342C;
+    --brand-dark: #9FE1CB;
+    --brand-mid: #1D9E75;
+    --accent: #AFA9EC;
+    --accent-light: #26215C;
+    --surface: #1C1C1A;
+    --surface-2: #242422;
+    --surface-3: #2E2E2B;
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #F0EEE9;
+    --text-2: #A8A8A2;
+    --text-3: #68685E;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--surface-3);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .sidebar-logo {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: var(--brand);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 18px;
+  }
+
+  .logo-text { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
+  .logo-text span { color: var(--brand); }
+
+  .sidebar-nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
+
+  .nav-section { margin-bottom: 24px; }
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 0 10px;
+    margin-bottom: 4px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    color: var(--text-2);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.15s;
+    border: none; background: none; width: 100%; text-align: left;
+    position: relative;
+  }
+
+  .nav-item:hover { background: var(--surface-2); color: var(--text); }
+  .nav-item.active { background: var(--brand-light); color: var(--brand-dark); }
+  .nav-item.active i { color: var(--brand); }
+
+  .nav-item i { font-size: 17px; flex-shrink: 0; }
+
+  .nav-badge {
+    margin-left: auto;
+    font-size: 11px; font-weight: 600;
+    background: var(--brand);
+    color: white;
+    border-radius: 10px;
+    padding: 1px 7px;
+    min-width: 20px; text-align: center;
+  }
+
+  .sidebar-user {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer;
+  }
+
+  .user-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .user-info { flex: 1; min-width: 0; }
+  .user-name { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-plan { font-size: 11px; color: var(--brand); font-weight: 500; }
+
+  /* ── MAIN ── */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .topbar {
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 24px;
+    flex-shrink: 0;
+  }
+
+  .topbar-title { font-size: 15px; font-weight: 600; flex: 1; }
+
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; border: none; font-family: inherit;
+    transition: all 0.15s;
+  }
+
+  .btn-primary { background: var(--brand); color: white; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-ghost {
+    background: transparent; color: var(--text-2);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+
+  .icon-btn {
+    width: 34px; height: 34px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text-2);
+    transition: all 0.15s;
+    font-size: 17px;
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+
+  .content { flex: 1; overflow-y: auto; padding: 28px 28px; }
+
+  /* ── PAGE: DASHBOARD ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .greeting-block { margin-bottom: 28px; }
+  .greeting-block h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+  .greeting-block p { color: var(--text-2); font-size: 14px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  .stat-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .stat-icon.green { background: var(--brand-light); color: var(--brand); }
+  .stat-icon.purple { background: var(--accent-light); color: var(--accent); }
+  .stat-icon.amber { background: #FAEEDA; color: #BA7517; }
+  .stat-icon.coral { background: #FAECE7; color: #D85A30; }
+
+  .stat-value { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; line-height: 1; }
+  .stat-label { font-size: 12.5px; color: var(--text-2); }
+  .stat-delta { font-size: 12px; color: var(--brand); font-weight: 500; }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+  }
+
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .card-title { font-size: 14px; font-weight: 600; }
+  .card-subtitle { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+
+  /* Habit rows */
+  .habit-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .habit-row:last-child { border-bottom: none; }
+
+  .habit-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%; flex-shrink: 0;
+  }
+
+  .habit-info { flex: 1; min-width: 0; }
+  .habit-name { font-size: 13.5px; font-weight: 500; }
+  .habit-meta { font-size: 12px; color: var(--text-3); }
+
+  .habit-streak {
+    font-size: 12px; font-weight: 600;
+    color: var(--brand);
+    display: flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+  }
+
+  .habit-check {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    border: 1.5px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+    transition: all 0.15s;
+    color: transparent;
+    font-size: 13px;
+  }
+  .habit-check.done {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: white;
+  }
+
+  /* Progress rings */
+  .progress-ring-wrap { position: relative; display: inline-flex; }
+  .progress-ring-wrap canvas { position: relative; }
+
+  /* AI Coach panel */
+  .ai-bubble {
+    background: var(--surface-2);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 13.5px; line-height: 1.65;
+    color: var(--text);
+  }
+
+  .ai-bubble.user {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    margin-left: 20px;
+  }
+
+  .ai-input-row {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+
+  .ai-input {
+    flex: 1;
+    padding: 9px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .ai-input:focus { border-color: var(--brand); }
+
+  /* Heatmap */
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(26, 1fr);
+    gap: 3px;
+    margin-top: 12px;
+  }
+
+  .hm-cell {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: var(--surface-3);
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .hm-cell:hover { transform: scale(1.3); }
+  .hm-cell.l1 { background: #9FE1CB; }
+  .hm-cell.l2 { background: #5DCAA5; }
+  .hm-cell.l3 { background: #1D9E75; }
+  .hm-cell.l4 { background: #0F6E56; }
+
+  /* ── PAGE: HABITS ── */
+  .habits-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .habits-filter { display: flex; gap: 6px; }
+
+  .filter-chip {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12.5px; font-weight: 500;
+    border: 1px solid var(--border-strong);
+    background: transparent; color: var(--text-2);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .filter-chip.active { background: var(--brand); color: white; border-color: var(--brand); }
+
+  .habit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 16px;
+    cursor: pointer; transition: box-shadow 0.15s;
+  }
+  .habit-card:hover { box-shadow: var(--shadow-sm); }
+
+  .habit-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .habit-card-info { flex: 1; }
+  .habit-card-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .habit-card-meta { font-size: 12.5px; color: var(--text-2); }
+
+  .habit-card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .streak-badge {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 600; color: var(--brand);
+  }
+
+  .week-dots { display: flex; gap: 4px; }
+  .wd { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-3); }
+  .wd.done { background: var(--brand); }
+  .wd.today { background: var(--brand-mid); }
+
+  /* ── PAGE: AI COACH ── */
+  .coach-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    height: calc(100vh - var(--header-h) - 60px);
+  }
+
+  .chat-container {
+    display: flex; flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .chat-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .ai-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 15px;
+  }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .msg { max-width: 80%; }
+  .msg.ai { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+
+  .msg-bubble {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 13.5px; line-height: 1.65;
+  }
+  .msg.ai .msg-bubble { background: var(--surface-2); color: var(--text); border-bottom-left-radius: 4px; }
+  .msg.user .msg-bubble { background: var(--brand); color: white; border-bottom-right-radius: 4px; }
+
+  .msg-time { font-size: 11px; color: var(--text-3); margin-top: 4px; padding: 0 4px; }
+  .msg.user .msg-time { text-align: right; }
+
+  .chat-input-area {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 8px; align-items: flex-end;
+  }
+
+  .chat-textarea {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    font-family: inherit;
+    font-size: 13.5px; color: var(--text);
+    resize: none; outline: none;
+    transition: border-color 0.15s;
+    line-height: 1.5;
+    min-height: 42px;
+    max-height: 120px;
+  }
+  .chat-textarea:focus { border-color: var(--brand); }
+
+  /* ── PAGE: ANALYTICS ── */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .chart-placeholder {
+    height: 180px;
+    background: var(--surface-3);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-3);
+    font-size: 13px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Bar chart bars */
+  .bar-chart {
+    display: flex; align-items: flex-end; gap: 6px;
+    height: 150px; padding: 0 10px;
+    width: 100%;
+  }
+  .bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; background: var(--brand); transition: opacity 0.2s; }
+  .bar:hover { opacity: 0.75; }
+  .bar.muted { background: var(--surface-3); }
+  .bar-lbl { font-size: 10px; color: var(--text-3); }
+
+  /* Completion ring */
+  .ring-stat {
+    display: flex; align-items: center; gap: 20px;
+    padding: 10px 0;
+  }
+
+  .ring-svg { flex-shrink: 0; }
+
+  .ring-legend { flex: 1; }
+  .ring-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .ring-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .ring-name { font-size: 13px; flex: 1; }
+  .ring-pct { font-size: 13px; font-weight: 600; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 100;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    width: 440px;
+    max-width: 90vw;
+    box-shadow: var(--shadow);
+    max-height: 90vh; overflow-y: auto;
+  }
+
+  .modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 12.5px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; display: block; letter-spacing: 0.02em; }
+  .form-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text); font-family: inherit; font-size: 13.5px;
+    outline: none; transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--brand); }
+
+  .form-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text); font-family: inherit; font-size: 13.5px;
+    outline: none;
+  }
+
+  .emoji-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+  }
+
+  .emoji-opt {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.1s;
+  }
+  .emoji-opt:hover { background: var(--surface-3); }
+  .emoji-opt.selected { border-color: var(--brand); background: var(--brand-light); }
+
+  .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--text);
+    color: var(--surface);
+    padding: 12px 18px;
+    border-radius: var(--radius-lg);
+    font-size: 13.5px;
+    display: flex; align-items: center; gap: 8px;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 200;
+    box-shadow: var(--shadow);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast i { color: var(--brand); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .analytics-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark"><i class="ti ti-leaf" aria-hidden="true"></i></div>
+    <span class="logo-text">Habito<span>AI</span></span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-label">Utama</div>
+      <button class="nav-item active" onclick="navigate('dashboard')">
+        <i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard
+      </button>
+      <button class="nav-item" onclick="navigate('habits')">
+        <i class="ti ti-checkbox" aria-hidden="true"></i> Kebiasaan Saya
+        <span class="nav-badge">6</span>
+      </button>
+      <button class="nav-item" onclick="navigate('coach')">
+        <i class="ti ti-brain" aria-hidden="true"></i> AI Coach
+        <span class="nav-badge" style="background:var(--accent)">1</span>
+      </button>
+      <button class="nav-item" onclick="navigate('analytics')">
+        <i class="ti ti-chart-line" aria-hidden="true"></i> Analitik
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Lainnya</div>
+      <button class="nav-item" onclick="navigate('journal')">
+        <i class="ti ti-notebook" aria-hidden="true"></i> Jurnal
+      </button>
+      <button class="nav-item" onclick="navigate('goals')">
+        <i class="ti ti-target" aria-hidden="true"></i> Tujuan
+      </button>
+      <button class="nav-item" onclick="navigate('community')">
+        <i class="ti ti-users" aria-hidden="true"></i> Komunitas
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Akun</div>
+      <button class="nav-item">
+        <i class="ti ti-settings" aria-hidden="true"></i> Pengaturan
+      </button>
+      <button class="nav-item" onclick="toggleTheme()">
+        <i class="ti ti-moon" aria-hidden="true" id="theme-icon"></i> Mode Gelap
+      </button>
+    </div>
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">AR</div>
+    <div class="user-info">
+      <div class="user-name">Ahmad Rizky</div>
+      <div class="user-plan">✦ Pro Plan</div>
+    </div>
+    <i class="ti ti-chevron-right" style="color:var(--text-3);font-size:15px" aria-hidden="true"></i>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-actions">
+      <button class="icon-btn" title="Cari"><i class="ti ti-search" aria-hidden="true"></i></button>
+      <button class="icon-btn" title="Notifikasi"><i class="ti ti-bell" aria-hidden="true"></i></button>
+      <button class="btn btn-primary" onclick="openModal()">
+        <i class="ti ti-plus" aria-hidden="true"></i> Tambah Kebiasaan
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="content">
+
+    <!-- ── DASHBOARD PAGE ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="greeting-block">
+        <h1>Selamat pagi, Ahmad! 🌿</h1>
+        <p>Jumat, 22 Mei 2026 · Kamu sudah 4 hari berturut-turut menjaga kebiasaan.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="ti ti-flame" aria-hidden="true"></i></div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Hari Berturut-turut</div>
+          <div class="stat-delta">↑ +1 dari kemarin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="ti ti-checkbox" aria-hidden="true"></i></div>
+          <div class="stat-value">3/6</div>
+          <div class="stat-label">Selesai Hari Ini</div>
+          <div class="stat-delta">50% selesai</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber"><i class="ti ti-star" aria-hidden="true"></i></div>
+          <div class="stat-value">78%</div>
+          <div class="stat-label">Tingkat Konsistensi</div>
+          <div class="stat-delta">Bulan ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon coral"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Pencapaian</div>
+          <div class="stat-delta">+2 bulan ini</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Left col -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+
+          <!-- Today's habits -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Kebiasaan Hari Ini</div>
+                <div class="card-subtitle">Jumat, 22 Mei</div>
+              </div>
+              <button class="btn btn-ghost" onclick="navigate('habits')">Lihat Semua</button>
+            </div>
+
+            <div id="habit-list-dashboard"></div>
+          </div>
+
+          <!-- Heatmap -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Aktivitas 6 Bulan Terakhir</div>
+                <div class="card-subtitle">Konsistensi harian kamu</div>
+              </div>
+              <div style="display:flex;gap:4px;align-items:center;font-size:11px;color:var(--text-3);">
+                Kurang
+                <span class="hm-cell" style="width:10px;height:10px;border-radius:2px;display:inline-block;"></span>
+                <span class="hm-cell l1" style="width:10px;height:10px;border-radius:2px;display:inline-block;"></span>
+                <span class="hm-cell l3" style="width:10px;height:10px;border-radius:2px;display:inline-block;"></span>
+                Banyak
+              </div>
+            </div>
+            <div class="heatmap-grid" id="heatmap"></div>
+            <div style="display:flex;gap:0;margin-top:6px;">
+              <div id="heatmap-months" style="display:grid;grid-template-columns:repeat(26,1fr);gap:3px;width:100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right col -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+
+          <!-- AI Insight -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">💡 Insight dari AI Coach</div>
+              </div>
+            </div>
+            <div class="ai-bubble">
+              Berdasarkan data 4 minggu terakhir, kamu paling konsisten di pagi hari antara jam 6–8. Jadwalkan kebiasaan <strong>Meditasi</strong> dan <strong>Olahraga</strong> di window ini untuk hasil terbaik.
+            </div>
+            <div class="ai-bubble user">Bagaimana cara meningkatkan streak-ku?</div>
+            <div class="ai-bubble">
+              Coba teknik habit stacking — tautkan kebiasaan baru ke rutinitas yang sudah ada. Misalnya: langsung lakukan <em>5 menit meditasi</em> setelah sarapan. 🔗
+            </div>
+            <div class="ai-input-row">
+              <input class="ai-input" type="text" placeholder="Tanya sesuatu ke AI Coach..." onclick="navigate('coach')">
+              <button class="btn btn-primary" style="padding:9px 12px;" onclick="navigate('coach')">
+                <i class="ti ti-send" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekly progress -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Progres Minggu Ini</div>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-group">
+                <div class="bar" style="height:60%;"></div>
+                <div class="bar-lbl">Sen</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height:100%;"></div>
+                <div class="bar-lbl">Sel</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height:80%;"></div>
+                <div class="bar-lbl">Rab</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height:100%;"></div>
+                <div class="bar-lbl">Kam</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height:50%;opacity:0.5;"></div>
+                <div class="bar-lbl" style="color:var(--brand);font-weight:600;">Jum</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar muted" style="height:20%;"></div>
+                <div class="bar-lbl">Sab</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar muted" style="height:20%;"></div>
+                <div class="bar-lbl">Min</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HABITS PAGE ── -->
+    <div class="page" id="page-habits">
+      <div class="habits-header">
+        <div>
+          <h2 style="font-size:20px;font-weight:600;margin-bottom:2px;">Kebiasaan Saya</h2>
+          <p style="color:var(--text-2);font-size:13px;">6 kebiasaan aktif · 3 selesai hari ini</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <div class="habits-filter">
+            <button class="filter-chip active">Semua</button>
+            <button class="filter-chip">Aktif</button>
+            <button class="filter-chip">Selesai</button>
+            <button class="filter-chip">Arsip</button>
+          </div>
+          <button class="btn btn-primary" onclick="openModal()">
+            <i class="ti ti-plus" aria-hidden="true"></i> Tambah
+          </button>
+        </div>
+      </div>
+
+      <div id="habit-cards-list"></div>
+    </div>
+
+    <!-- ── AI COACH PAGE ── -->
+    <div class="page" id="page-coach">
+      <div class="coach-layout">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="ai-avatar"><i class="ti ti-brain" aria-hidden="true"></i></div>
+            <div>
+              <div style="font-size:14px;font-weight:600;">HabitoAI Coach</div>
+              <div style="font-size:12px;color:var(--brand);">● Online · Siap membantu</div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg ai">
+              <div class="msg-bubble">Halo Ahmad! 👋 Aku analis kebiasaan personal kamu. Minggu ini kamu sudah 78% konsisten — kerja bagus! Ada yang ingin kamu diskusikan hari ini?</div>
+              <div class="msg-time">09.00</div>
+            </div>
+            <div class="msg ai">
+              <div class="msg-bubble">Berdasarkan analisis 30 hari terakhir, kebiasaan <strong>Membaca</strong> kamu paling rentan di hari Sabtu dan Minggu. Mau aku bantu cari strategi untuk itu?</div>
+              <div class="msg-time">09.01</div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <textarea class="chat-textarea" placeholder="Ketik pesanmu di sini..." rows="1" id="chat-input" onkeydown="handleChatKey(event)"></textarea>
+            <button class="btn btn-primary" onclick="sendChat()" style="height:42px;padding:0 14px;">
+              <i class="ti ti-send" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar panel -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">Topik Cepat</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button class="btn btn-ghost" style="justify-content:flex-start;font-size:13px;" onclick="quickPrompt('Bagaimana cara meningkatkan streak saya?')">💪 Tingkatkan streak</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;font-size:13px;" onclick="quickPrompt('Analisa pola kebiasaan saya')">📊 Analisa pola saya</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;font-size:13px;" onclick="quickPrompt('Rekomendasikan kebiasaan baru untuk saya')">✨ Rekomendasikan kebiasaan</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;font-size:13px;" onclick="quickPrompt('Mengapa saya sulit konsisten?')">🤔 Kenapa sulit konsisten?</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">Ringkasan Minggu Ini</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--text-2);">Konsistensi</span><span style="font-weight:600;color:var(--brand);">78%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--text-2);">Streak terbaik</span><span style="font-weight:600;">Meditasi · 12 hari</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--text-2);">Perlu perhatian</span><span style="font-weight:600;color:#D85A30;">Membaca</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--text-2);">Hari terbaik</span><span style="font-weight:600;">Selasa</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">Mood Tracker</div>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:10px;">Bagaimana perasaanmu hari ini?</p>
+            <div style="display:flex;justify-content:space-between;">
+              <button class="emoji-opt" onclick="selectMood(this)">😞</button>
+              <button class="emoji-opt" onclick="selectMood(this)">😐</button>
+              <button class="emoji-opt" onclick="selectMood(this)">🙂</button>
+              <button class="emoji-opt" onclick="selectMood(this)">😊</button>
+              <button class="emoji-opt" onclick="selectMood(this)">😄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ANALYTICS PAGE ── -->
+    <div class="page" id="page-analytics">
+      <h2 style="font-size:20px;font-weight:600;margin-bottom:20px;">Analitik & Laporan</h2>
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Konsistensi per Kebiasaan</div>
+          </div>
+          <div class="ring-stat">
+            <svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-3)" stroke-width="16"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#1D9E75" stroke-width="16" stroke-dasharray="314" stroke-dashoffset="69" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#7F77DD" stroke-width="16" stroke-dasharray="314" stroke-dashoffset="233" stroke-linecap="round" transform="rotate(-90 60 60)" opacity="0" id="ring2"/>
+              <text x="60" y="55" text-anchor="middle" font-size="20" font-weight="600" fill="var(--text)">78%</text>
+              <text x="60" y="72" text-anchor="middle" font-size="11" fill="var(--text-2)">Rata-rata</text>
+            </svg>
+            <div class="ring-legend">
+              <div class="ring-item"><div class="ring-dot" style="background:#1D9E75;"></div><span class="ring-name">Meditasi</span><span class="ring-pct">92%</span></div>
+              <div class="ring-item"><div class="ring-dot" style="background:#5DCAA5;"></div><span class="ring-name">Olahraga</span><span class="ring-pct">85%</span></div>
+              <div class="ring-item"><div class="ring-dot" style="background:#7F77DD;"></div><span class="ring-name">Membaca</span><span class="ring-pct">61%</span></div>
+              <div class="ring-item"><div class="ring-dot" style="background:#AFA9EC;"></div><span class="ring-name">Minum Air</span><span class="ring-pct">78%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Progres 4 Minggu Terakhir</div>
+          </div>
+          <div class="bar-chart" style="height:160px;">
+            <div class="bar-group"><div class="bar" style="height:65%;"></div><div class="bar-lbl">W1</div></div>
+            <div class="bar-group"><div class="bar" style="height:72%;"></div><div class="bar-lbl">W2</div></div>
+            <div class="bar-group"><div class="bar" style="height:80%;"></div><div class="bar-lbl">W3</div></div>
+            <div class="bar-group"><div class="bar" style="height:78%;"></div><div class="bar-lbl">W4</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Waktu Terbaik</div>
+            <div class="card-subtitle">Berdasarkan tingkat completion</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                <span>Pagi (05:00–09:00)</span><span style="font-weight:600;color:var(--brand);">91%</span>
+              </div>
+              <div style="height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;">
+                <div style="height:100%;width:91%;background:var(--brand);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                <span>Siang (12:00–15:00)</span><span style="font-weight:600;">74%</span>
+              </div>
+              <div style="height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;">
+                <div style="height:100%;width:74%;background:var(--brand-mid);border-radius:3px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                <span>Malam (19:00–22:00)</span><span style="font-weight:600;color:#D85A30;">52%</span>
+              </div>
+              <div style="height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;">
+                <div style="height:100%;width:52%;background:#D85A30;border-radius:3px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Hari Paling Produktif</div>
+          </div>
+          <div class="bar-chart" style="height:160px;">
+            <div class="bar-group"><div class="bar" style="height:75%;"></div><div class="bar-lbl">Sen</div></div>
+            <div class="bar-group"><div class="bar" style="height:100%;"></div><div class="bar-lbl">Sel</div></div>
+            <div class="bar-group"><div class="bar" style="height:88%;"></div><div class="bar-lbl">Rab</div></div>
+            <div class="bar-group"><div class="bar" style="height:92%;"></div><div class="bar-lbl">Kam</div></div>
+            <div class="bar-group"><div class="bar" style="height:70%;"></div><div class="bar-lbl">Jum</div></div>
+            <div class="bar-group"><div class="bar" style="height:45%;background:#D85A30;"></div><div class="bar-lbl">Sab</div></div>
+            <div class="bar-group"><div class="bar" style="height:50%;background:#EF9F27;"></div><div class="bar-lbl">Min</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── JOURNAL PAGE ── -->
+    <div class="page" id="page-journal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div>
+          <h2 style="font-size:20px;font-weight:600;margin-bottom:2px;">Jurnal Harian</h2>
+          <p style="color:var(--text-2);font-size:13px;">Refleksi dan catatan perjalananmu</p>
+        </div>
+        <button class="btn btn-primary"><i class="ti ti-pencil" aria-hidden="true"></i> Tulis Entri Baru</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">Rabu, 21 Mei 2026</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:8px;">Hari yang produktif!</div>
+          <p style="font-size:13px;color:var(--text-2);line-height:1.7;">Berhasil selesaikan semua 6 kebiasaan hari ini. Meditasi pagi terasa lebih mudah dari biasanya...</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+            <span style="font-size:18px;">😊</span>
+            <div style="display:flex;gap:4px;">
+              <span style="font-size:11px;background:var(--brand-light);color:var(--brand);padding:3px 10px;border-radius:10px;font-weight:500;">Produktif</span>
+              <span style="font-size:11px;background:var(--accent-light);color:var(--accent);padding:3px 10px;border-radius:10px;font-weight:500;">Meditasi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">Selasa, 20 Mei 2026</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:8px;">Susah fokus malam ini</div>
+          <p style="font-size:13px;color:var(--text-2);line-height:1.7;">Kebiasaan membaca terlewat karena lelah setelah kerja. Besok harus lebih mengatur energi...</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+            <span style="font-size:18px;">😐</span>
+            <div style="display:flex;gap:4px;">
+              <span style="font-size:11px;background:#FAECE7;color:#D85A30;padding:3px 10px;border-radius:10px;font-weight:500;">Capek</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GOALS PAGE ── -->
+    <div class="page" id="page-goals">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <h2 style="font-size:20px;font-weight:600;">Tujuan Saya</h2>
+        <button class="btn btn-primary"><i class="ti ti-plus" aria-hidden="true"></i> Tujuan Baru</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:48px;height:48px;border-radius:14px;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:22px;">🏃</div>
+            <div style="flex:1;">
+              <div style="font-size:15px;font-weight:600;margin-bottom:2px;">Olahraga 5x seminggu selama 3 bulan</div>
+              <div style="font-size:12px;color:var(--text-2);">Target: 31 Agustus 2026 · 67 hari tersisa</div>
+              <div style="margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--text-2);">Progress</span><span style="font-weight:600;color:var(--brand);">42%</span></div>
+                <div style="height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:42%;background:var(--brand);border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:48px;height:48px;border-radius:14px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:22px;">📚</div>
+            <div style="flex:1;">
+              <div style="font-size:15px;font-weight:600;margin-bottom:2px;">Baca 12 buku tahun 2026</div>
+              <div style="font-size:12px;color:var(--text-2);">Target: 31 Desember 2026 · 5 buku selesai</div>
+              <div style="margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--text-2);">Progress</span><span style="font-weight:600;color:var(--accent);">41%</span></div>
+                <div style="height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:41%;background:var(--accent);border-radius:3px;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COMMUNITY PAGE ── -->
+    <div class="page" id="page-community">
+      <h2 style="font-size:20px;font-weight:600;margin-bottom:20px;">Komunitas HabitoAI</h2>
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:20px;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div style="display:flex;gap:12px;">
+              <div class="user-avatar" style="width:38px;height:38px;font-size:14px;flex-shrink:0;">BW</div>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:600;">Budi Wicaksono</div>
+                <div style="font-size:12px;color:var(--text-3);margin-bottom:8px;">2 jam lalu</div>
+                <p style="font-size:13.5px;line-height:1.65;color:var(--text);">Streak 30 hari meditasi tercapai! 🎉 Kuncinya adalah consistency over perfection. Bahkan 5 menit sudah cukup untuk menjaga streak tetap hidup.</p>
+                <div style="display:flex;gap:16px;margin-top:12px;">
+                  <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px;"><i class="ti ti-heart" aria-hidden="true"></i> 24</button>
+                  <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px;"><i class="ti ti-message" aria-hidden="true"></i> 7</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;gap:12px;">
+              <div class="user-avatar" style="width:38px;height:38px;font-size:14px;flex-shrink:0;background:var(--brand-light);color:var(--brand);">SR</div>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:600;">Sari Rahayu</div>
+                <div style="font-size:12px;color:var(--text-3);margin-bottom:8px;">5 jam lalu</div>
+                <p style="font-size:13.5px;line-height:1.65;color:var(--text);">Tips: habit stacking benar-benar works! Setelah minum kopi pagi, langsung jurnal 10 menit. Udah 3 minggu ga pernah skip 💪</p>
+                <div style="display:flex;gap:16px;margin-top:12px;">
+                  <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px;"><i class="ti ti-heart" aria-hidden="true"></i> 18</button>
+                  <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px;"><i class="ti ti-message" aria-hidden="true"></i> 3</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">🏆 Leaderboard Minggu Ini</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:16px;width:24px;text-align:center;">🥇</span>
+                <div class="user-avatar" style="width:28px;height:28px;font-size:11px;">BW</div>
+                <span style="font-size:13px;flex:1;">Budi W.</span>
+                <span style="font-size:13px;font-weight:600;color:var(--brand);">98%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:16px;width:24px;text-align:center;">🥈</span>
+                <div class="user-avatar" style="width:28px;height:28px;font-size:11px;background:var(--brand-light);color:var(--brand);">SR</div>
+                <span style="font-size:13px;flex:1;">Sari R.</span>
+                <span style="font-size:13px;font-weight:600;">91%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:16px;width:24px;text-align:center;">🥉</span>
+                <div class="user-avatar" style="width:28px;height:28px;font-size:11px;background:var(--accent-light);color:var(--accent);">AR</div>
+                <span style="font-size:13px;flex:1;">Ahmad R. <em style="font-size:11px;color:var(--brand);">(kamu)</em></span>
+                <span style="font-size:13px;font-weight:600;">78%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .content -->
+</div><!-- end .main -->
+
+<!-- ── MODAL: Tambah Kebiasaan ── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <div class="modal-title" style="margin:0;">Tambah Kebiasaan Baru</div>
+      <button class="icon-btn" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nama Kebiasaan</label>
+      <input class="form-input" type="text" placeholder="cth: Meditasi 10 menit" id="new-habit-name">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Pilih Ikon</label>
+      <div class="emoji-grid" id="emoji-picker">
+        <div class="emoji-opt selected" onclick="selectEmoji(this,'🧘')">🧘</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🏃')">🏃</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'📚')">📚</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'💧')">💧</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'✍️')">✍️</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🎸')">🎸</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🌿')">🌿</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'😴')">😴</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🍎')">🍎</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'💪')">💪</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🎯')">🎯</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🌅')">🌅</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🧠')">🧠</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'♟️')">♟️</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🎨')">🎨</div>
+        <div class="emoji-opt" onclick="selectEmoji(this,'🧹')">🧹</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="form-group">
+        <label class="form-label">Frekuensi</label>
+        <select class="form-select" id="new-habit-freq">
+          <option>Setiap hari</option>
+          <option>Hari kerja</option>
+          <option>3x seminggu</option>
+          <option>Akhir pekan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Waktu Terbaik</label>
+        <select class="form-select">
+          <option>Pagi</option>
+          <option>Siang</option>
+          <option>Malam</option>
+          <option>Fleksibel</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Pengingat</label>
+      <input class="form-input" type="time" value="07:00">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Catatan (opsional)</label>
+      <textarea class="form-input" rows="2" placeholder="Alasan atau target kamu..." style="resize:vertical;"></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+      <button class="btn btn-primary" onclick="addHabit()">
+        <i class="ti ti-check" aria-hidden="true"></i> Simpan Kebiasaan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check" aria-hidden="true"></i> <span id="toast-msg"></span></div>
+
+<script>
+const habits = [
+  { id:1, name:'Meditasi', emoji:'🧘', color:'#1D9E75', bg:'#E1F5EE', streak:12, freq:'Setiap hari', done:true, week:[1,1,1,1,0,0,0] },
+  { id:2, name:'Olahraga', emoji:'🏃', color:'#7F77DD', bg:'#EEEDFE', streak:7, freq:'Setiap hari', done:true, week:[0,1,0,1,0,0,0] },
+  { id:3, name:'Membaca', emoji:'📚', color:'#BA7517', bg:'#FAEEDA', streak:3, freq:'Setiap hari', done:true, week:[1,1,0,1,0,0,0] },
+  { id:4, name:'Minum Air 2L', emoji:'💧', color:'#185FA5', bg:'#E6F1FB', streak:5, freq:'Setiap hari', done:false, week:[1,1,1,0,0,0,0] },
+  { id:5, name:'Jurnal', emoji:'✍️', color:'#D85A30', bg:'#FAECE7', streak:2, freq:'Hari kerja', done:false, week:[0,1,0,1,0,0,0] },
+  { id:6, name:'Tidur 8 jam', emoji:'😴', color:'#3B6D11', bg:'#EAF3DE', streak:4, freq:'Setiap hari', done:false, week:[1,0,1,1,0,0,0] },
+];
+
+let selectedEmoji = '🧘';
+
+function renderDashboardHabits() {
+  const el = document.getElementById('habit-list-dashboard');
+  el.innerHTML = habits.slice(0,5).map(h => `
+    <div class="habit-row" onclick="toggleHabit(${h.id})">
+      <div style="font-size:18px;">${h.emoji}</div>
+      <div class="habit-info">
+        <div class="habit-name">${h.name}</div>
+        <div class="habit-meta">${h.freq}</div>
+      </div>
+      <div class="habit-streak"><i class="ti ti-flame" aria-hidden="true"></i>${h.streak}</div>
+      <div class="habit-check ${h.done?'done':''}" id="check-${h.id}">
+        ${h.done ? '<i class="ti ti-check" aria-hidden="true"></i>' : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderHabitCards() {
+  const el = document.getElementById('habit-cards-list');
+  el.innerHTML = habits.map(h => `
+    <div class="habit-card">
+      <div class="habit-card-icon" style="background:${h.bg};color:${h.color};">${h.emoji}</div>
+      <div class="habit-card-info">
+        <div class="habit-card-name">${h.name}</div>
+        <div class="habit-card-meta">${h.freq}</div>
+      </div>
+      <div class="habit-card-right">
+        <div class="streak-badge"><i class="ti ti-flame" aria-hidden="true"></i>${h.streak} hari</div>
+        <div class="week-dots">
+          ${h.week.map((d,i) => `<div class="wd ${i===4?'today':(d?'done':'')}"></div>`).join('')}
+        </div>
+      </div>
+      <div class="habit-check ${h.done?'done':''}" onclick="toggleHabit(${h.id});event.stopPropagation()">
+        ${h.done ? '<i class="ti ti-check" aria-hidden="true"></i>' : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleHabit(id) {
+  const h = habits.find(x => x.id === id);
+  h.done = !h.done;
+  if (h.done) { h.streak++; showToast('✅ ' + h.name + ' selesai!'); }
+  renderDashboardHabits();
+  renderHabitCards();
+}
+
+function generateHeatmap() {
+  const el = document.getElementById('heatmap');
+  const levels = ['','l1','l2','l3','l4'];
+  let html = '';
+  for (let i = 0; i < 182; i++) {
+    const r = Math.random();
+    const cls = r < 0.3 ? '' : r < 0.5 ? 'l1' : r < 0.7 ? 'l2' : r < 0.9 ? 'l3' : 'l4';
+    html += `<div class="hm-cell ${cls}" title="Hari ke-${i+1}"></div>`;
+  }
+  el.innerHTML = html;
+}
+
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  document.getElementById('page-' + page).classList.add('active');
+
+  const titles = {
+    dashboard: 'Dashboard', habits: 'Kebiasaan Saya',
+    coach: 'AI Coach', analytics: 'Analitik',
+    journal: 'Jurnal', goals: 'Tujuan', community: 'Komunitas'
+  };
+  document.getElementById('page-title').textContent = titles[page] || page;
+
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + page + "'")) {
+      item.classList.add('active');
+    }
+  });
+
+  if (page === 'habits') renderHabitCards();
+}
+
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  setTimeout(() => document.getElementById('new-habit-name').focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function selectEmoji(el, emoji) {
+  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedEmoji = emoji;
+}
+
+function addHabit() {
+  const name = document.getElementById('new-habit-name').value.trim();
+  if (!name) { document.getElementById('new-habit-name').focus(); return; }
+  const freq = document.getElementById('new-habit-freq').value;
+
+  habits.push({
+    id: habits.length + 1,
+    name, emoji: selectedEmoji,
+    color: '#1D9E75', bg: '#E1F5EE',
+    streak: 0, freq, done: false,
+    week: [0,0,0,0,0,0,0]
+  });
+
+  closeModal();
+  showToast('🌱 Kebiasaan baru ditambahkan!');
+  document.getElementById('new-habit-name').value = '';
+  renderDashboardHabits();
+  renderHabitCards();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+const chatResponses = [
+  'Bagus sekali! Pertanyaan yang tepat. Berdasarkan data kebiasaanmu, aku sarankan untuk mulai dengan kebiasaan terkecil terlebih dahulu — prinsip Kaizen. Bahkan 2 menit sehari sudah cukup untuk membangun momentum awal. 🌱',
+  'Aku perhatikan polamu paling konsisten di hari Selasa dan Kamis. Coba jadikan hari itu sebagai "anchor day" untuk kebiasaan yang paling penting. 📅',
+  'Ini insight menarik! Data menunjukkan bahwa kamu 3x lebih mungkin menyelesaikan kebiasaan jika dilakukan sebelum jam 9 pagi. Coba setting reminder lebih awal? ⏰',
+  'Great question! Penelitian menunjukkan bahwa habit stacking sangat efektif — tautkan kebiasaan baru tepat setelah kebiasaan yang sudah tertanam kuat. Apa rutinitas pagi yang sudah kamu lakukan secara otomatis? 🔗',
+];
+let chatIdx = 0;
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const msgs = document.getElementById('chat-messages');
+  const now = new Date();
+  const time = now.getHours().toString().padStart(2,'0') + '.' + now.getMinutes().toString().padStart(2,'0');
+
+  msgs.innerHTML += `<div class="msg user"><div class="msg-bubble">${text}</div><div class="msg-time">${time}</div></div>`;
+  input.value = '';
+
+  setTimeout(() => {
+    const resp = chatResponses[chatIdx % chatResponses.length];
+    chatIdx++;
+    msgs.innerHTML += `<div class="msg ai"><div class="msg-bubble">${resp}</div><div class="msg-time">${time}</div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1000);
+
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function handleChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+
+function quickPrompt(text) {
+  document.getElementById('chat-input').value = text;
+  sendChat();
+}
+
+function selectMood(el) {
+  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  showToast('Mood tercatat: ' + el.textContent);
+}
+
+function toggleTheme() {
+  const isDark = document.body.dataset.theme === 'dark';
+  document.body.dataset.theme = isDark ? '' : 'dark';
+  document.getElementById('theme-icon').className = isDark ? 'ti ti-moon' : 'ti ti-sun';
+}
+
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', function() {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+renderDashboardHabits();
+generateHeatmap();
+</script>
+</body>
+</html>
